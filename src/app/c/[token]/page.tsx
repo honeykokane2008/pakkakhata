@@ -1,0 +1,2 @@
+import CustomerEntry from "@/components/CustomerEntry";
+export default async function CustomerPage({params}:{params:Promise<{token:string}>}) {const {token}=await params;return <CustomerEntry token={token}/>;}

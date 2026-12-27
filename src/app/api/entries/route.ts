@@ -1,0 +1,4 @@
+import {NextResponse} from "next/server";import {connectDB} from "@/lib/db";import {Entry} from "@/lib/models";import {isShopkeeper} from "@/lib/auth";import {validEntry} from "@/lib/validation";import {randomBytes} from "crypto";
+export const dynamic="force-dynamic";
+export async function GET(){if(!await isShopkeeper())return NextResponse.json({error:"Unauthorized"},{status:401});await connectDB();const entries=await Entry.find().sort({createdAt:-1}).limit(300).lean();return NextResponse.json({entries});}
+export async function POST(req:Request){if(!await isShopkeeper())return NextResponse.json({error:"Unauthorized"},{status:401});try{const body=await req.json();const clean=validEntry(body);await connectDB();const entry=await Entry.create({...clean,token:randomBytes(32).toString("hex")});return NextResponse.json({entry},{status:201});}catch(e:any){return NextResponse.json({error:e.message||"Invalid entry"},{status:400});}}
