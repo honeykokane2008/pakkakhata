@@ -5,7 +5,7 @@ declare global { var mongooseCache: { conn: typeof mongoose | null; promise: Pro
 const cache = global.mongooseCache ?? (global.mongooseCache = { conn: null, promise: null });
 export async function connectDB() {
   if (cache.conn) return cache.conn;
-  if (!cache.promise) cache.promise = mongoose.connect(uri).then(m => m);
+  if (!cache.promise) cache.promise = mongoose.connect(uri!).then(m => m);
   cache.conn = await cache.promise;
   return cache.conn;
 }

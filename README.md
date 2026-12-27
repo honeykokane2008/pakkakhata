@@ -10,14 +10,14 @@ A hackathon demo for a two-sided shop credit ledger. Built with Next.js App Rout
 - Customer can confirm or dispute an entry without an account.
 - Customer link exposes only the single entry addressed by its random token.
 - Dashboard polls every 2.5 seconds for updates.
-- Customer sees a generated UPI QR and demo payment deep link after confirmation.
+- Customer sees a demo QR and a simulated pay button after confirmation.
 - Shopkeeper alone can mark an entry paid.
 - Outstanding totals grouped by phone, excluding paid and disputed entries.
 
 ## Setup
 1. Install Node.js 20.9+ and MongoDB Atlas (or a local MongoDB instance).
 2. Copy `.env.example` to `.env.local`.
-3. Set `MONGODB_URI`, `JWT_SECRET` (32+ random characters), `DEMO_PASSWORD`, `SHOP_NAME`, `SHOP_UPI_ID`, and `NEXT_PUBLIC_APP_URL`.
+3. Set `MONGODB_URI`, `JWT_SECRET` (32+ random characters), `DEMO_PASSWORD`, and `SHOP_NAME`. `GEMINI_API_KEY` is optional.
 4. Install and run:
    ```bash
    npm install
@@ -30,7 +30,7 @@ A hackathon demo for a two-sided shop credit ledger. Built with Next.js App Rout
 Deploy as a standard Next.js application on Vercel. Add every `.env.local` variable in the hosting provider's environment settings. Use a persistent MongoDB database and set `NEXT_PUBLIC_APP_URL` to the deployed origin.
 
 ## Demo payment behavior
-The QR code and `upi://pay` link are generated from `SHOP_UPI_ID`, amount and shop name. They do not process, verify, or confirm a payment. Only the shopkeeper's **Mark paid** action changes the ledger status to paid. The UI labels this as a demo.
+Payments are demo only. The QR holds plain text, no UPI ID is used and no money moves.
 
 ## Important limitations before production
 - This is a hackathon demo, not a production financial ledger.
