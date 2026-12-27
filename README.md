@@ -1,41 +1,63 @@
 # PakkaKhata
 
-A hackathon demo for a two-sided shop credit ledger. Built with Next.js App Router, TypeScript, MongoDB and Tailwind CSS.
+A mobile-first udhaar (shop credit) ledger for local shopkeepers.
+
+> Khata apps record what the shopkeeper says. PakkaKhata records what both sides agree on.
+
+## Problem
+Shops track customer credit in notebooks. Payments get forgotten, reminders feel awkward and amounts get disputed.
 
 ## Features
-- Shopkeeper login protected by an HTTP-only signed session cookie.
-- Add customer credit entries manually or with browser Hindi speech recognition (`hi-IN`).
-- Unique, unguessable customer link per entry.
-- WhatsApp share message using `wa.me/91` + 10-digit mobile number.
-- Customer can confirm or dispute an entry without an account.
-- Customer link exposes only the single entry addressed by its random token.
-- Dashboard polls every 2.5 seconds for updates.
-- Customer sees a demo QR and a simulated pay button after confirmation.
-- Shopkeeper alone can mark an entry paid.
-- Outstanding totals grouped by phone, excluding paid and disputed entries.
+- Add credit entries by form or Hindi voice input (review before saving)
+- Share a private confirmation link on WhatsApp
+- Customer confirms or disputes the entry without logging in
+- Dispute reasons and confirmation time shown to the shopkeeper
+- Outstanding total per customer, with auto-refresh
+- Mark entries as paid
+- Demo payment screen (no real money moves)
+
+## Tech stack
+Next.js, React, TypeScript, Tailwind CSS, MongoDB (Mongoose). Gemini API is optional for voice parsing.
 
 ## Setup
-1. Install Node.js 20.9+ and MongoDB Atlas (or a local MongoDB instance).
-2. Copy `.env.example` to `.env.local`.
-3. Set `MONGODB_URI`, `JWT_SECRET` (32+ random characters), `DEMO_PASSWORD`, and `SHOP_NAME`. `GEMINI_API_KEY` is optional.
-4. Install and run:
-   ```bash
-   npm install
-   npm run dev
-   ```
-5. Open `http://localhost:3000`. Login with the `DEMO_PASSWORD` value.
-6. Create a credit entry, click **Share on WhatsApp**, open the customer link on another phone/browser, then confirm or dispute it.
+```bash
+git clone https://github.com/honeykokane2008/pakkakhata.git
+cd pakkakhata
+npm install
+cp .env.example .env.local
+npm run dev
+```
+Open http://localhost:3000.
 
-## Deploy
-Deploy as a standard Next.js application on Vercel. Add every `.env.local` variable in the hosting provider's environment settings. Use a persistent MongoDB database and set `NEXT_PUBLIC_APP_URL` to the deployed origin.
+## Environment variables
+| Name | Required | Purpose |
+|---|---|---|
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `JWT_SECRET` | Yes | Random text, 32+ characters |
+| `DEMO_PASSWORD` | Yes | Shopkeeper login |
+| `SHOP_NAME` | No | Name shown to customers |
+| `GEMINI_API_KEY` | No | Better voice parsing (a built-in parser is used without it) |
+| `GEMINI_MODEL` | No | Gemini model name |
 
-## Demo payment behavior
-Payments are demo only. The QR holds plain text, no UPI ID is used and no money moves.
+Never commit your `.env` files.
 
-## Important limitations before production
-- This is a hackathon demo, not a production financial ledger.
-- The demo password is a shared shopkeeper credential. Use a strong secret and do not expose it publicly.
-- Add rate limiting, CSRF/origin protections, audit logging, shop tenancy, backups, and stronger operational controls before real-world use.
-- Voice parsing is intentionally lightweight and should always be reviewed before saving. Speech recognition availability depends on browser/device and usually requires HTTPS.
-- Live updates use 2.5-second polling, not WebSockets.
-- The customer token is a bearer link. Anyone who receives that exact link can view that one entry and submit its first response.
+## Deploy on Vercel
+1. Import the GitHub repository.
+2. Add the environment variables.
+3. Allow Vercel to connect under MongoDB Atlas **Network Access**.
+4. Deploy. Redeploy after changing any variable.
+
+## How to demo
+1. Log in and add a credit entry.
+2. Share the link and open it on a second phone.
+3. Tap **Sahi hai** and watch the dashboard update.
+4. Show the demo payment, then tap **Mark paid**.
+
+## Limitations
+- One shared shopkeeper login, for a single shop
+- Anyone with a customer link can respond to it (no OTP)
+- Voice input depends on browser support
+- Payments are simulated
+
+## Roadmap
+OTP verification, multiple shops, automatic reminders and real payment verification.
